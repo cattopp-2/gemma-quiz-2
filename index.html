@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trusted Authority Diagnostic™ | Lighthouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f2efeb;
+            color: #212121;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Logo */
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 40px;
+        }
+        .logo-text {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #212121;
+        }
+        .logo-text .the {
+            font-size: 24px;
+            font-weight: 400;
+            display: block;
+        }
+        /* Intro Page */
+        .intro-content {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #212121;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 20px;
+            color: #212121;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        .intro-text {
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+        .feature {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        /* Buttons */
+        .btn {
+            background: #fbda00;
+            color: #212121;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #e8c900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 218, 0, 0.3);
+        }
+        .btn-secondary {
+            background: #212121;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #3a3a3a;
+        }
+        /* Email Capture */
+        .email-form {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #fbda00;
+        }
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #fbda00;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #212121;
+        }
+        /* Questions */
+        .question-container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .lever-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #212121;
+            margin-bottom: 10px;
+        }
+        .lever-subtitle {
+            font-size: 16px;
+            color: #212121;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 50px;
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .question-number {
+            font-size: 14px;
+            color: #212121;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .rating-option {
+            flex: 1;
+            text-align: center;
+        }
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+        .rating-option label {
+            display: block;
+            padding: 15px 10px;
+            background: #f8f8f8;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .rating-option input[type="radio"]:checked + label {
+            background: #fbda00;
+            border-color: #fbda00;
+            color: #212121;
+        }
+        .rating-option label:hover {
+            border-color: #fbda00;
+        }
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        /* Calculating screen */
+        .calculating {
+            background: white;
+            padding: 80px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .calculating h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .calculating p {
+            font-size: 16px;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            .logo-text {
+                font-size: 36px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .intro-features {
+                grid-template-columns: 1fr;
+            }
+            .rating-scale {
+                flex-wrap: wrap;
+            }
+            .rating-option {
+                flex: 1 1 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Intro Page -->
+        <div id="page-intro" class="page active">
+            <div class="intro-content">
+                <h1>Your Expertise Is Exceptional, But Your Ideal Clients Aren't Buying</h1>
+                <p class="subtitle">Here's How To Fix That For Good</p>
+                
+                <div class="intro-text">
+                    <p style="margin-bottom: 20px;">More visibility won't solve this. If your prospects hesitate, stall, or disappear, the issue isn't how much they're seeing you, it's how your authority is landing.</p>
+                    <p>The only way to fix it is to diagnose specifically where trust is breaking down. Take the quiz to find out exactly where trust is leaking and receive your personalised Trust Score and action steps.</p>
+                </div>
+                <button class="btn" onclick="showPage('page-email')">TAKE THE DIAGNOSTIC</button>
+            </div>
+        </div>
+
+        <!-- Email Capture -->
+        <div id="page-email" class="page">
+            <div class="email-form">
+                <h1 style="text-align: center; margin-bottom: 30px;">Before we begin...</h1>
+                <p style="text-align: center; margin-bottom: 40px; font-size: 16px;">Your results will be emailed to you, along with your personalised recommendations.</p>
+                
+                <form id="emailForm" onsubmit="return submitEmail(event)">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Continue to Questions</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="progress-container" style="display: none;">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progress-text">Question 1 of 24</div>
+        </div>
+
+        <!-- Lever 1: Recognition -->
+        <div id="page-lever1" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 1: Recognition</div>
+                <div class="lever-subtitle">Do buyers immediately recognise you as the obvious and only choice?</div>
+                <div class="question">
+                    <div class="question-number">Question 1 of 24</div>
+                    <div class="question-text">People who encounter my brand for the first time quickly recognise that I operate at a higher level than most others in my space.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q1" id="q1-1" value="1" required><label for="q1-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q1" id="q1-2" value="2"><label for="q1-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q1" id="q1-3" value="3"><label for="q1-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q1" id="q1-4" value="4"><label for="q1-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q1" id="q1-5" value="5"><label for="q1-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 2 of 24</div>
+                    <div class="question-text">Potential clients rarely compare me to others once they understand what I do.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q2" id="q2-1" value="1" required><label for="q2-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q2" id="q2-5" value="5"><label for="q2-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 3 of 24</div>
+                    <div class="question-text">When people enquire, they already see me as the obvious fit rather than one option among many.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q3" id="q3-1" value="1" required><label for="q3-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 4 of 24</div>
+                    <div class="question-text">My positioning makes it immediately clear why someone should choose me instead of continuing to look elsewhere.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q4" id="q4-1" value="1" required><label for="q4-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q4" id="q4-2" value="2"><label for="q4-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q4" id="q4-3" value="3"><label for="q4-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q4" id="q4-4" value="4"><label for="q4-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q4" id="q4-5" value="5"><label for="q4-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-email')">Back</button>
+                    <button class="btn" onclick="validateAndContinue('page-lever1', 'page-lever2', [1,2,3,4])">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lever 2: Comprehension -->
+        <div id="page-lever2" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 2: Comprehension</div>
+                <div class="lever-subtitle">Do buyers instantly understand what you do, why it matters, and the result they'll get?</div>
+                <div class="question">
+                    <div class="question-number">Question 5 of 24</div>
+                    <div class="question-text">People who encounter my brand can quickly explain what I do and who it's for without needing clarification.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q5" id="q5-1" value="1" required><label for="q5-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q5" id="q5-2" value="2"><label for="q5-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q5" id="q5-3" value="3"><label for="q5-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q5" id="q5-4" value="4"><label for="q5-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q5" id="q5-5" value="5"><label for="q5-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 6 of 24</div>
+                    <div class="question-text">Potential clients immediately understand why my work matters to their situation.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q6" id="q6-1" value="1" required><label for="q6-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q6" id="q6-2" value="2"><label for="q6-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q6" id="q6-3" value="3"><label for="q6-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q6" id="q6-4" value="4"><label for="q6-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q6" id="q6-5" value="5"><label for="q6-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 7 of 24</div>
+                    <div class="question-text">New buyers clearly understand the result or transformation they can expect from working with me.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q7" id="q7-1" value="1" required><label for="q7-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q7" id="q7-2" value="2"><label for="q7-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q7" id="q7-3" value="3"><label for="q7-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q7" id="q7-4" value="4"><label for="q7-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q7" id="q7-5" value="5"><label for="q7-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 8 of 24</div>
+                    <div class="question-text">Sales conversations rarely get stuck on basic explanations of what I do or how it helps.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q8" id="q8-1" value="1" required><label for="q8-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q8" id="q8-2" value="2"><label for="q8-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q8" id="q8-3" value="3"><label for="q8-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q8" id="q8-4" value="4"><label for="q8-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q8" id="q8-5" value="5"><label for="q8-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-lever1')">Back</button>
+                    <button class="btn" onclick="validateAndContinue('page-lever2', 'page-lever3', [5,6,7,8])">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lever 3: Evidence -->
+        <div id="page-lever3" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 3: Evidence</div>
+                <div class="lever-subtitle">Do buyers believe your work gets consistent results for people like them?</div>
+                <div class="question">
+                    <div class="question-number">Question 9 of 24</div>
+                    <div class="question-text">My brand clearly demonstrates results that feel relevant and relatable to my ideal buyers.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q9" id="q9-1" value="1" required><label for="q9-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q9" id="q9-2" value="2"><label for="q9-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q9" id="q9-3" value="3"><label for="q9-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q9" id="q9-4" value="4"><label for="q9-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q9" id="q9-5" value="5"><label for="q9-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 10 of 24</div>
+                    <div class="question-text">Potential clients can easily see that my work produces consistent results, not one-off wins.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q10" id="q10-1" value="1" required><label for="q10-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q10" id="q10-4" value="4"><label for="q10-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q10" id="q10-5" value="5"><label for="q10-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 11 of 24</div>
+                    <div class="question-text">Buyers rarely question whether my work will apply to their specific situation.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q11" id="q11-1" value="1" required><label for="q11-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q11" id="q11-2" value="2"><label for="q11-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q11" id="q11-3" value="3"><label for="q11-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q11" id="q11-4" value="4"><label for="q11-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q11" id="q11-5" value="5"><label for="q11-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 12 of 24</div>
+                    <div class="question-text">My evidence reduces hesitation and makes the decision to work with me feel safe.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q12" id="q12-1" value="1" required><label for="q12-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q12" id="q12-2" value="2"><label for="q12-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q12" id="q12-3" value="3"><label for="q12-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q12" id="q12-4" value="4"><label for="q12-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q12" id="q12-5" value="5"><label for="q12-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-lever2')">Back</button>
+                    <button class="btn" onclick="validateAndContinue('page-lever3', 'page-lever4', [9,10,11,12])">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lever 4: Resonance -->
+        <div id="page-lever4" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 4: Resonance</div>
+                <div class="lever-subtitle">Do buyers feel emotionally connected to your identity and leadership?</div>
+                <div class="question">
+                    <div class="question-number">Question 13 of 24</div>
+                    <div class="question-text">People feel seen, understood, and reflected in my message, not just informed.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q13" id="q13-1" value="1" required><label for="q13-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q13" id="q13-2" value="2"><label for="q13-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q13" id="q13-3" value="3"><label for="q13-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q13" id="q13-4" value="4"><label for="q13-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q13" id="q13-5" value="5"><label for="q13-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 14 of 24</div>
+                    <div class="question-text">My voice and perspective feel clearly distinct rather than blended into industry noise.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q14" id="q14-1" value="1" required><label for="q14-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q14" id="q14-2" value="2"><label for="q14-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q14" id="q14-3" value="3"><label for="q14-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q14" id="q14-4" value="4"><label for="q14-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q14" id="q14-5" value="5"><label for="q14-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 15 of 24</div>
+                    <div class="question-text">Buyers are drawn to me because of who I am and how I think, not just what I teach.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q15" id="q15-1" value="1" required><label for="q15-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q15" id="q15-2" value="2"><label for="q15-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q15" id="q15-3" value="3"><label for="q15-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q15" id="q15-4" value="4"><label for="q15-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q15" id="q15-5" value="5"><label for="q15-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 16 of 24</div>
+                    <div class="question-text">People want to follow my work over time, not just consume isolated pieces of content.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q16" id="q16-1" value="1" required><label for="q16-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q16" id="q16-2" value="2"><label for="q16-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q16" id="q16-3" value="3"><label for="q16-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q16" id="q16-4" value="4"><label for="q16-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q16" id="q16-5" value="5"><label for="q16-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-lever3')">Back</button>
+                    <button class="btn" onclick="validateAndContinue('page-lever4', 'page-lever5', [13,14,15,16])">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lever 5: Regulation -->
+        <div id="page-lever5" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 5: Regulation</div>
+                <div class="lever-subtitle">Do buyers feel safe, grounded, and steady in your presence and delivery?</div>
+                <div class="question">
+                    <div class="question-number">Question 17 of 24</div>
+                    <div class="question-text">My presence and leadership feel calm, grounded, and steady to others, even as my business grows.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q17" id="q17-1" value="1" required><label for="q17-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q17" id="q17-2" value="2"><label for="q17-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q17" id="q17-3" value="3"><label for="q17-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q17" id="q17-4" value="4"><label for="q17-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q17" id="q17-5" value="5"><label for="q17-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 18 of 24</div>
+                    <div class="question-text">Visibility, responsibility, and growth feel sustainable for me rather than overwhelming.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q18" id="q18-1" value="1" required><label for="q18-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q18" id="q18-2" value="2"><label for="q18-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q18" id="q18-3" value="3"><label for="q18-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q18" id="q18-4" value="4"><label for="q18-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q18" id="q18-5" value="5"><label for="q18-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 19 of 24</div>
+                    <div class="question-text">Clients and buyers experience my work as emotionally safe, contained, and well-held.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q19" id="q19-1" value="1" required><label for="q19-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q19" id="q19-2" value="2"><label for="q19-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q19" id="q19-3" value="3"><label for="q19-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q19" id="q19-4" value="4"><label for="q19-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q19" id="q19-5" value="5"><label for="q19-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 20 of 24</div>
+                    <div class="question-text">I can consistently lead, sell, and deliver without burning out or pulling back.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q20" id="q20-1" value="1" required><label for="q20-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q20" id="q20-2" value="2"><label for="q20-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q20" id="q20-3" value="3"><label for="q20-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q20" id="q20-4" value="4"><label for="q20-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q20" id="q20-5" value="5"><label for="q20-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-lever4')">Back</button>
+                    <button class="btn" onclick="validateAndContinue('page-lever5', 'page-lever6', [17,18,19,20])">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lever 6: Reliability -->
+        <div id="page-lever6" class="page">
+            <div class="question-container">
+                <div class="lever-title">Lever 6: Reliability</div>
+                <div class="lever-subtitle">Does trust and results compound over time or reset repeatedly?</div>
+                <div class="question">
+                    <div class="question-number">Question 21 of 24</div>
+                    <div class="question-text">My brand shows up consistently, not just during launches or bursts of motivation.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q21" id="q21-1" value="1" required><label for="q21-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q21" id="q21-2" value="2"><label for="q21-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q21" id="q21-3" value="3"><label for="q21-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q21" id="q21-4" value="4"><label for="q21-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q21" id="q21-5" value="5"><label for="q21-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 22 of 24</div>
+                    <div class="question-text">People know what to expect from my work and leadership over time.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q22" id="q22-1" value="1" required><label for="q22-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q22" id="q22-2" value="2"><label for="q22-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q22" id="q22-3" value="3"><label for="q22-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q22" id="q22-4" value="4"><label for="q22-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q22" id="q22-5" value="5"><label for="q22-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 23 of 24</div>
+                    <div class="question-text">My work produces dependable, repeatable results rather than hit-or-miss outcomes.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q23" id="q23-1" value="1" required><label for="q23-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q23" id="q23-2" value="2"><label for="q23-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q23" id="q23-3" value="3"><label for="q23-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q23" id="q23-4" value="4"><label for="q23-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q23" id="q23-5" value="5"><label for="q23-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="question">
+                    <div class="question-number">Question 24 of 24</div>
+                    <div class="question-text">Trust in my brand compounds over time instead of needing to be rebuilt repeatedly.</div>
+                    <div class="rating-scale">
+                        <div class="rating-option"><input type="radio" name="q24" id="q24-1" value="1" required><label for="q24-1">1</label></div>
+                        <div class="rating-option"><input type="radio" name="q24" id="q24-2" value="2"><label for="q24-2">2</label></div>
+                        <div class="rating-option"><input type="radio" name="q24" id="q24-3" value="3"><label for="q24-3">3</label></div>
+                        <div class="rating-option"><input type="radio" name="q24" id="q24-4" value="4"><label for="q24-4">4</label></div>
+                        <div class="rating-option"><input type="radio" name="q24" id="q24-5" value="5"><label for="q24-5">5</label></div>
+                    </div>
+                    <div class="rating-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="showPage('page-lever5')">Back</button>
+                    <button class="btn" onclick="calculateResults()">View My Results</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculating screen — shown briefly while Kajabi submission fires -->
+        <div id="page-calculating" class="page">
+            <div class="calculating">
+                <h2>Calculating your results...</h2>
+                <p>Your personalised Trust Diagnostic is being prepared.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Quiz data storage
+        let quizData = {
+            firstName: "",
+            email: "",
+            responses: {}
+        };
+
+        // -------------------------------------------------------
+        // RESULTS PAGE BASE URLS
+        // Update these once the Kajabi pages are live
+        // -------------------------------------------------------
+        const RESULTS_PAGES = {
+            recognition:   'https://www.lighthouse.online/results/recognition',
+            comprehension: 'https://www.lighthouse.online/results/comprehension',
+            evidence:      'https://www.lighthouse.online/results/evidence',
+            resonance:     'https://www.lighthouse.online/results/resonance',
+            regulation:    'https://www.lighthouse.online/results/regulation',
+            reliability:   'https://www.lighthouse.online/results/reliability'
+        };
+
+        // -------------------------------------------------------
+        // KAJABI FORM SUBMISSION
+        // Sends name, email, bottleneck, and full results URL
+        // to Kajabi form ID 2149477640
+        // custom_2 = bottleneck name (used for tagging)
+        // custom_3 = full results URL (used in email merge tag)
+        // -------------------------------------------------------
+        function submitToKajabi(firstName, email, bottleneckName, resultsUrl) {
+            const formData = new FormData();
+            formData.append('form_submission[name]', firstName);
+            formData.append('form_submission[email]', email);
+            formData.append('form_submission[custom_2]', bottleneckName);
+            formData.append('form_submission[custom_4]', resultsUrl);
+
+            fetch('https://www.lighthouse.online/forms/2149477640/form_submissions', {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            }).catch(function(err) {
+                console.log('Kajabi submission note:', err);
+            });
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+            document.getElementById(pageId).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function submitEmail(event) {
+            event.preventDefault();
+            quizData.firstName = document.getElementById("firstName").value;
+            quizData.email = document.getElementById("email").value;
+            showPage("page-lever1");
+            return false;
+        }
+
+        function validateAndContinue(currentPage, nextPage, questionNumbers) {
+            let allAnswered = true;
+            questionNumbers.forEach(qNum => {
+                const radios = document.getElementsByName("q" + qNum);
+                let answered = false;
+                radios.forEach(radio => {
+                    if (radio.checked) {
+                        answered = true;
+                        quizData.responses["q" + qNum] = parseInt(radio.value);
+                    }
+                });
+                if (!answered) allAnswered = false;
+            });
+
+            if (!allAnswered) {
+                alert("Please answer all questions before continuing.");
+                return;
+            }
+            showPage(nextPage);
+        }
+
+        function calculateResults() {
+            const questionNumbers = [21, 22, 23, 24];
+            let allAnswered = true;
+            questionNumbers.forEach(qNum => {
+                const radios = document.getElementsByName("q" + qNum);
+                let answered = false;
+                radios.forEach(radio => {
+                    if (radio.checked) {
+                        answered = true;
+                        quizData.responses["q" + qNum] = parseInt(radio.value);
+                    }
+                });
+                if (!answered) allAnswered = false;
+            });
+
+            if (!allAnswered) {
+                alert("Please answer all questions before viewing results.");
+                return;
+            }
+
+            const leverScores = {
+                recognition:   quizData.responses.q1  + quizData.responses.q2  + quizData.responses.q3  + quizData.responses.q4,
+                comprehension: quizData.responses.q5  + quizData.responses.q6  + quizData.responses.q7  + quizData.responses.q8,
+                evidence:      quizData.responses.q9  + quizData.responses.q10 + quizData.responses.q11 + quizData.responses.q12,
+                resonance:     quizData.responses.q13 + quizData.responses.q14 + quizData.responses.q15 + quizData.responses.q16,
+                regulation:    quizData.responses.q17 + quizData.responses.q18 + quizData.responses.q19 + quizData.responses.q20,
+                reliability:   quizData.responses.q21 + quizData.responses.q22 + quizData.responses.q23 + quizData.responses.q24
+            };
+
+            const overallScore = Object.values(leverScores).reduce((a, b) => a + b, 0);
+
+            // Find lowest scoring lever (explicit forEach to avoid reduce tie-breaking issues)
+            let bottleneck = null;
+            let lowestScore = Infinity;
+            Object.keys(leverScores).forEach(lever => {
+                if (leverScores[lever] < lowestScore) {
+                    lowestScore = leverScores[lever];
+                    bottleneck = lever;
+                }
+            });
+
+            // Build the results page URL with all scores as parameters
+            const resultsUrl = RESULTS_PAGES[bottleneck]
+                + '?score=' + overallScore
+                + '&r='   + leverScores.recognition
+                + '&c='   + leverScores.comprehension
+                + '&e='   + leverScores.evidence
+                + '&res=' + leverScores.resonance
+                + '&reg=' + leverScores.regulation
+                + '&rel=' + leverScores.reliability
+                + '&name=' + encodeURIComponent(quizData.firstName);
+
+            // Show calculating screen while submission fires
+            showPage('page-calculating');
+
+            // Submit to Kajabi (bottleneck for tagging, full URL for email merge tag)
+            const bottleneckName = bottleneck.charAt(0).toUpperCase() + bottleneck.slice(1);
+            submitToKajabi(quizData.firstName, quizData.email, bottleneckName, resultsUrl);
+
+            // Redirect to results page after a short delay
+            // (gives Kajabi submission a moment to fire before navigating away)
+            setTimeout(function() {
+                window.location.href = resultsUrl;
+            }, 800);
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            showPage("page-intro");
+        });
+    </script>
+</body>
+</html>
